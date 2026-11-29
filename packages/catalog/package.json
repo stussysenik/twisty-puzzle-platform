@@ -1,0 +1,16 @@
+{
+  "name": "@twisty/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "oxlint src tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@twisty/cube-core": "workspace:*"
+  }
+}

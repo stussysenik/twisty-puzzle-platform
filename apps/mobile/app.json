@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Twisty",
+    "slug": "twisty",
+    "scheme": "twisty",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "plugins": ["expo-router"],
+    "ios": { "supportsTablet": true },
+    "android": {}
+  }
+}

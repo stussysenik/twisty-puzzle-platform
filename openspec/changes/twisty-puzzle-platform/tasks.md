@@ -1,13 +1,13 @@
 ## 1. Workspace foundation
 
-- [ ] 1.1 Create pnpm workspace with `apps/*` and `packages/*` globs
-- [ ] 1.2 Add root manifest with `dev`, `dev:web`, `dev:mobile`, `test`, `lint`, `typecheck` scripts
-- [ ] 1.3 Add `turbo.json` with build, test, lint, and typecheck pipelines
-- [ ] 1.4 Add strict base `tsconfig.json`, `oxlint` config, and Prettier config
-- [ ] 1.5 Add Husky pre-commit hooks for format, lint, and typecheck
-- [ ] 1.6 Add `.gitignore` for `node_modules`, build output, and Expo artifacts
-- [ ] 1.7 Add `AGENTS.md` with this repo's deltas, `JOURNAL.md`, and `DOCS.md`
-- [ ] 1.8 Verify `pnpm install`, `pnpm lint`, `pnpm typecheck` all exit 0 on a clean checkout
+- [x] 1.1 Create pnpm workspace with `apps/*` and `packages/*` globs
+- [x] 1.2 Add root manifest with `dev`, `dev:web`, `dev:mobile`, `test`, `lint`, `typecheck` scripts
+- [x] 1.3 Add `turbo.json` with build, test, lint, and typecheck pipelines
+- [x] 1.4 Add strict base `tsconfig.json`, `oxlint` config, and Prettier config
+- [x] 1.5 Add Husky pre-commit hooks for format, lint, and typecheck
+- [x] 1.6 Add `.gitignore` for `node_modules`, build output, and Expo artifacts
+- [x] 1.7 Add `AGENTS.md` with this repo's deltas, `JOURNAL.md`, and `DOCS.md`
+- [x] 1.8 Verify `pnpm install`, `pnpm lint`, `pnpm typecheck` all exit 0 on a clean checkout
 
 ## 2. Puzzle core model
 

@@ -1,0 +1,34 @@
+{
+  "name": "@twisty/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "test": "vitest run --passWithNoTests",
+    "lint": "oxlint src tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.3.0",
+    "@twisty/api": "workspace:*",
+    "@twisty/catalog": "workspace:*",
+    "@twisty/cube-core": "workspace:*",
+    "@twisty/solve": "workspace:*",
+    "@twisty/ui": "workspace:*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "oxlint": "^1.24.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}
