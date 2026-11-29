@@ -11,16 +11,16 @@
 
 ## 2. Puzzle core model
 
-- [ ] 2.1 Define the puzzle declaration type: family, size, faces, stickers, move set
-- [ ] 2.2 Implement immutable state as typed arrays with no in-place mutation
-- [ ] 2.3 Implement cube generator for any N ≥ 2 and cuboid generator for a,b,c ≥ 2
-- [ ] 2.4 Implement megaminx, pyraminx, and skewb generators from face geometry
-- [ ] 2.5 Derive move permutations from layer rotation around a face normal
-- [ ] 2.6 Implement inverse move and verify inverse-restore for every generator
-- [ ] 2.7 Implement seeded scramble with no adjacent same-face moves
-- [ ] 2.8 Implement versioned state serialization with checksum and declaration match
-- [ ] 2.9 Add typed errors for bad move names, mismatched declarations, and tampered payloads
-- [ ] 2.10 Test all `puzzle-model` scenarios green with Vitest
+- [x] 2.1 Define the puzzle declaration type: family, size, faces, stickers, move set
+- [x] 2.2 Implement immutable state as typed arrays with no in-place mutation
+- [x] 2.3 Implement cube generator for any N ≥ 2 and cuboid generator for a,b,c ≥ 2
+- [x] 2.4 Implement megaminx, pyraminx, and skewb generators from face geometry
+- [x] 2.5 Derive move permutations from layer rotation around a face normal
+- [x] 2.6 Implement inverse move and verify inverse-restore for every generator
+- [x] 2.7 Implement seeded scramble with no adjacent same-face moves
+- [x] 2.8 Implement versioned state serialization with checksum and declaration match
+- [x] 2.9 Add typed errors for bad move names, mismatched declarations, and tampered payloads
+- [x] 2.10 Test all `puzzle-model` scenarios green with Vitest
 
 ## 3. Puzzle catalog
 
