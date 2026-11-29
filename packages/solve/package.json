@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@twisty/catalog": "workspace:*",
-    "@twisty/cube-core": "workspace:*"
+    "@twisty/cube-core": "workspace:*",
+    "cubejs": "1.3.2"
   },
   "devDependencies": {
     "oxlint": "^1.24.0",

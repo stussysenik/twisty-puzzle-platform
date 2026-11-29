@@ -39,12 +39,12 @@
 
 ## 5. Solve engine
 
-- [ ] 5.1 Define solve result union: solved, unsupported, error
-- [ ] 5.2 Implement exact solver for 2×2 and 3×3
-- [ ] 5.3 Replay returned move sequences before reporting a solved outcome
-- [ ] 5.4 Publish the support matrix from the catalog and return unsupported for all others
-- [ ] 5.5 Enforce time and move-count bounds with a typed timeout outcome
-- [ ] 5.6 Test that no outcome ever carries an unverified sequence
+- [x] 5.1 Define solve result union: solved, unsupported, error
+- [x] 5.2 Implement exact solver for 2×2 and 3×3
+- [x] 5.3 Replay returned move sequences before reporting a solved outcome
+- [x] 5.4 Publish the support matrix from the catalog and return unsupported for all others
+- [x] 5.5 Enforce time and move-count bounds with a typed timeout outcome
+- [x] 5.6 Test that no outcome ever carries an unverified sequence
 
 ## 6. Web surface
 

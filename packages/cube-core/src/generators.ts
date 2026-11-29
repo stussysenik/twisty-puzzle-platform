@@ -134,6 +134,11 @@ function tetrahedronVertices(): Vec3[] {
   return [vec(1, 1, 1), vec(1, -1, -1), vec(-1, 1, -1), vec(-1, -1, 1)].map(normalize);
 }
 
+function coordinate(value: number): string {
+  const rounded = Math.round(value * 1000) / 1000;
+  return (rounded === 0 ? 0 : rounded).toFixed(3);
+}
+
 interface DiscoveredFace {
   readonly normal: Vec3;
   readonly offset: number;
@@ -160,10 +165,6 @@ function discoverFaces(vertices: readonly Vec3[], sides: number): DiscoveredFace
         }
         const centroid = scale(onPlane.reduce(add, vec(0, 0, 0)), 1 / onPlane.length);
         const outward = dot(normal, centroid) < 0 ? scale(normal, -1) : normal;
-        const coordinate = (value: number): string => {
-          const rounded = Math.round(value * 1000) / 1000;
-          return (rounded === 0 ? 0 : rounded).toFixed(3);
-        };
         const key = `${coordinate(outward.x)},${coordinate(outward.y)},${coordinate(outward.z)}|${coordinate(Math.abs(offset))}`;
         if (!found.has(key)) {
           found.set(key, { normal: outward, offset: Math.abs(offset), vertices: onPlane });
@@ -179,7 +180,7 @@ function orderedFaceVertices(normal: Vec3, vertices: readonly Vec3[]): Vec3[] {
   const reference = Math.abs(normal.x) < 0.9 ? vec(1, 0, 0) : vec(0, 1, 0);
   const u = normalize(cross(reference, normal));
   const v = cross(normal, u);
-  return [...vertices].sort((a, b) => {
+  return [...vertices].toSorted((a, b) => {
     const angleA = Math.atan2(dot(a, v), dot(a, u));
     const angleB = Math.atan2(dot(b, v), dot(b, u));
     return angleA - angleB;

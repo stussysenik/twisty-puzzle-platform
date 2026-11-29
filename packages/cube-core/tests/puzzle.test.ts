@@ -78,7 +78,7 @@ describe("reversible deterministic moves", () => {
 
       it("every permutation is a bijection", () => {
         for (const move of puzzle.moves) {
-          const targets = Array.from(move.permutation).sort((a, b) => a - b);
+          const targets = Array.from(move.permutation).toSorted((a, b) => a - b);
           expect(targets).toEqual(Array.from({ length: puzzle.stickers.length }, (_, i) => i));
         }
       });
