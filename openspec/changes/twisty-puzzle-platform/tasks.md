@@ -48,7 +48,7 @@
 
 ## 6. Web surface
 
-- [ ] 6.1 Build a throwaway HTML mock on real tokens and capture `docs/mocks/<date>-twisty-web/shot.png`
+- [x] 6.1 Build a throwaway HTML mock on real tokens and capture `docs/mocks/<date>-twisty-web/shot.png`
 - [ ] 6.2 Get owner review against the mock screenshot before production code
 - [ ] 6.3 Scaffold Vite + React app with React Three Fiber canvas
 - [ ] 6.4 Build one renderer adapter that draws any catalog declaration
@@ -59,7 +59,7 @@
 
 ## 7. Mobile surface
 
-- [ ] 7.1 Confirm `expo-gl` support against the installed SDK's version-pinned docs
+- [x] 7.1 Confirm `expo-gl` support against the installed SDK's version-pinned docs
 - [ ] 7.2 Scaffold Expo Router app in `apps/mobile` with a development build
 - [ ] 7.3 Share the scene-construction module between web and mobile
 - [ ] 7.4 Add touch input adapter mapping drags to core moves

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twisty — web mock</title>
+    <style>
+      :root {
+        --surface: #ffffff;
+        --surface-alt: #f6f6f6;
+        --ink: #111111;
+        --ink-muted: #666666;
+        --line: #e5e5e5;
+        --chrome: 11px;
+        --body: 12px;
+        --title: 14px;
+        --gutter: 8px;
+        --row: 24px;
+        --radius: 4px;
+        --hairline: 1px;
+        --panel: 16px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: var(--body) / 1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--surface);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        height: var(--row);
+        padding: 0 var(--panel);
+        border-bottom: var(--hairline) solid var(--line);
+        font-size: var(--title);
+        font-weight: 600;
+      }
+      header span { margin-left: auto; font-size: var(--chrome); color: var(--ink-muted); font-weight: 400; }
+      main {
+        display: grid;
+        grid-template-columns: 60fr 30fr 10fr;
+        min-height: calc(100vh - var(--row));
+      }
+      .zone { position: relative; padding: var(--panel); border-right: var(--hairline) solid var(--line); }
+      .zone:last-child { border-right: 0; }
+      .zone::after {
+        content: "";
+        position: absolute;
+        inset: var(--gutter);
+        border: var(--hairline) dashed var(--line);
+        border-radius: var(--radius);
+        pointer-events: none;
+      }
+      .zone:hover::after { border-color: var(--ink-muted); }
+      .zone h2 { margin: 0 0 var(--gutter); font-size: var(--chrome); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+      .canvas {
+        display: grid;
+        place-items: center;
+        background: var(--surface-alt);
+        min-height: 420px;
+      }
+      .cube {
+        width: 160px;
+        height: 160px;
+        display: grid;
+        grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+        gap: 2px;
+        transform: rotate(-12deg) skewY(4deg);
+      }
+      .cube i { background: #f2f2f2; border: var(--hairline) solid var(--line); border-radius: 2px; }
+      .cube i.u { background: #ffffff; }
+      .cube i.r { background: #d9d9d9; }
+      .cube i.f { background: #bfbfbf; }
+      .cube i.d { background: #8c8c8c; }
+      .cube i.l { background: #e6e6e6; }
+      .cube i.b { background: #a6a6a6; }
+      .controls { display: flex; flex-direction: column; gap: var(--gutter); align-items: stretch; }
+      label { font-size: var(--chrome); color: var(--ink-muted); }
+      select, input {
+        height: var(--row);
+        padding: 0 var(--gutter);
+        border: var(--hairline) solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        font: var(--body) inherit;
+        color: var(--ink);
+      }
+      .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+      button {
+        height: var(--row);
+        border: var(--hairline) solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--ink);
+        font: var(--body) inherit;
+        text-align: left;
+        padding: 0 var(--gutter);
+      }
+      button.primary { background: var(--ink); color: var(--surface); }
+      button:disabled { color: var(--ink-muted); background: var(--surface-alt); }
+      .state { display: flex; flex-direction: column; gap: var(--gutter); }
+      .fact { border-bottom: var(--hairline) solid var(--line); padding-bottom: var(--gutter); }
+      .fact b { display: block; font-size: var(--body); font-weight: 600; }
+      .fact small { font-size: var(--chrome); color: var(--ink-muted); }
+      .callout {
+        position: fixed;
+        left: 50%;
+        bottom: var(--panel);
+        transform: translateX(-50%);
+        max-width: 520px;
+        padding: var(--gutter) var(--panel);
+        border: var(--hairline) solid var(--ink);
+        border-radius: var(--radius);
+        background: var(--surface);
+        font-size: var(--chrome);
+        display: none;
+      }
+      .callout strong { font-size: var(--body); }
+      .callout div { margin-top: 4px; color: var(--ink-muted); }
+    </style>
+  </head>
+  <body>
+    <header>Twisty <span>web mock · 60/30/10 · light base</span></header>
+    <main>
+      <section class="zone canvas" data-zone="canvas" data-role="Puzzle surface" data-contents="three.js canvas of the selected puzzle" data-invariant="Renders only the declared puzzle state">
+        <h2>Puzzle surface</h2>
+        <div class="cube" aria-label="4 by 4 cube preview">
+          <i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i>
+          <i class="u"></i><i class="r"></i><i class="r"></i><i class="u"></i>
+          <i class="u"></i><i class="r"></i><i class="r"></i><i class="u"></i>
+          <i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i>
+        </div>
+      </section>
+
+      <section class="zone" data-zone="controls" data-role="Edit controls" data-contents="Puzzle picker, size, Undo, Redo, Scramble, Reset, Solve, Share" data-invariant="Every control edits the same core state the canvas renders">
+        <h2>Controls</h2>
+        <div class="controls">
+          <label for="puzzle">Puzzle</label>
+          <select id="puzzle">
+            <option>2×2 cube</option>
+            <option>3×3 cube</option>
+            <option selected>N×N cube</option>
+            <option>Cuboid</option>
+            <option>Megaminx</option>
+            <option>Pyraminx</option>
+            <option>Skewb</option>
+          </select>
+          <label for="size">Size</label>
+          <input id="size" value="4" inputmode="numeric" />
+          <div class="buttons">
+            <button>Undo</button>
+            <button>Redo</button>
+            <button>Scramble</button>
+            <button>Reset</button>
+            <button class="primary">Solve</button>
+            <button>Share</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="zone state" data-zone="state" data-role="State rail" data-contents="Status, move count, solve support" data-invariant="Shows observed state only; never shows success for an unfinished operation">
+        <h2>State</h2>
+        <div class="fact"><b>Solved</b><small>status</small></div>
+        <div class="fact"><b>0</b><small>moves</small></div>
+        <div class="fact"><b>Unsupported</b><small>solve · N×N cube</small></div>
+      </section>
+    </main>
+
+    <aside class="callout" id="callout" role="status"></aside>
+    <script>
+      const callout = document.getElementById("callout");
+      for (const zone of document.querySelectorAll("[data-zone]")) {
+        zone.addEventListener("click", () => {
+          callout.innerHTML =
+            "<strong>" + zone.dataset.role + "</strong>" +
+            "<div>Contents — " + zone.dataset.contents + "</div>" +
+            "<div>Invariant — " + zone.dataset.invariant + "</div>";
+          callout.style.display = "block";
+        });
+      }
+    </script>
+  </body>
+</html>
