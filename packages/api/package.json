@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@hono/node-server": "^1.19.19",
     "@twisty/catalog": "workspace:*",
     "@twisty/cube-core": "workspace:*",
     "@twisty/solve": "workspace:*",
@@ -20,6 +21,7 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "tsx": "^4.20.0"
   }
 }

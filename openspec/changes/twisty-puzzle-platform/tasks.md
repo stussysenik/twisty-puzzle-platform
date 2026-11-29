@@ -24,18 +24,18 @@
 
 ## 3. Puzzle catalog
 
-- [ ] 3.1 Define catalog entry type with stable id, size range, notation, and solve flag
-- [ ] 3.2 Populate catalog with cube, cuboid, megaminx, pyraminx, and skewb entries
-- [ ] 3.3 Export catalog from one package consumed by core, API, web, and mobile
-- [ ] 3.4 Test that web, mobile, and API see identical identifiers and declarations
+- [x] 3.1 Define catalog entry type with stable id, size range, notation, and solve flag
+- [x] 3.2 Populate catalog with cube, cuboid, megaminx, pyraminx, and skewb entries
+- [x] 3.3 Export catalog from one package consumed by core, API, web, and mobile
+- [x] 3.4 Test that web, mobile, and API see identical identifiers and declarations
 
 ## 4. Hono API
 
-- [ ] 4.1 Create `packages/api` Hono app with `/catalog`, `/sessions`, `/solve` routes
-- [ ] 4.2 Validate every request body with Zod at the route boundary
-- [ ] 4.3 Implement bounded in-memory session store behind an interface
-- [ ] 4.4 Return typed 400, 404, and unsupported responses with no partial payloads
-- [ ] 4.5 Add integration tests for create, restore, unknown id, and invalid payload
+- [x] 4.1 Create `packages/api` Hono app with `/catalog`, `/sessions`, `/solve` routes
+- [x] 4.2 Validate every request body with Zod at the route boundary
+- [x] 4.3 Implement bounded in-memory session store behind an interface
+- [x] 4.4 Return typed 400, 404, and unsupported responses with no partial payloads
+- [x] 4.5 Add integration tests for create, restore, unknown id, and invalid payload
 
 ## 5. Solve engine
 
